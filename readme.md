@@ -11,7 +11,7 @@ This project is a simple implementation of a dungeon crawler using C++ and three
    
 ## Submission Guidelines
 
-1. Step 1 – Submit/push your final solution to your GitHub repo by the due date. Submitting past 1159PM MDT on the due date will result in a 0 regardless of the reason. You are being given 2 weeks to complete this project. Start early.
+1. Step 1 – INGInious will not be used for this assignment. You must submit/push your final solution to your GitHub repo by the due date. Submitting past 1159PM MDT on the due date will result in a 0 regardless of the reason. You are being given 2 weeks to complete this project. Start early.
 2. Step 2 – Download a zipped version of your GitHub repository solution (.zip extension) and upload it to the Canvas Course Project dropbox by the due date.
 
 ## Disclaimer
