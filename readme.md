@@ -2,13 +2,12 @@
 
 # CSCI 2270: Data Structures <br/> Dungeon Crawler Item Management
 
-This project is a simple implementation of a dungeon crawler using C++ and three data structures: a Hash Table, Priority Queue, and Graph. Please read through the entire *CSCI2270_Spring25_Project.pdf* document for the detailed instructions.
-
+This project is a simple implementation of a dungeon crawler using C++ and three data structures: a Hash Table, Priority Queue, and Graph. Please read through the entire *CSCI2270_Spring25_Project.pdf* document for detailed instructions.
 
 ## Submission Guidelines
 
-1. Any progress made towards the completion of project should be pushed to github within the deadline (see PDF for details).
-2. Zip the GitHub repository of project containing the latest code and upload into Canvas (see PDF for details).
+1. Any progress made towards the completion of this project should be pushed to GitHub within the deadline (see PDF for details).
+2. Zip your GitHub repository of project containing the latest code and upload into Canvas (see PDF for details).
 
 ## Disclaimer
 
