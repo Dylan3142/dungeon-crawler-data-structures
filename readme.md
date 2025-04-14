@@ -30,5 +30,5 @@ This project is a simple implementation of a dungeon crawler using C++ and three
 ## Additional Notes
 
 1. You are required to complete this project independently.
-2. Do not modify header files.
+2. Do not modify header files. However, you are welcome to write your own helper functions.
 3. You are required to schedule a mandatory interview grading session with course staff. Scheduling information has been provided  If you do not complete interview grading, you will receive a 0 (see PDF for details).
