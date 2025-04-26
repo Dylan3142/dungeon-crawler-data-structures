@@ -122,6 +122,68 @@ void EnemyGraph::buildGraphFromFile(string fname)
  *   - Edges are labeled with character names, 
  *   - Edge weights will be the character's highest damage item
  */
-int EnemyGraph::findEasiestPath(HashTable ht) {
-	//TODO
+int EnemyGraph::findEasiestPath(HashTable &ht) { 
+    for(auto &entry : vertices)
+    {
+        Vertex* node = entry.second;
+        node->distance = INT_MAX;
+        node->solved = false;
+    }
+
+    Vertex *startVertex = searchVertex("start");
+    Vertex *endVertex = searchVertex("end"); 
+
+    if(!startVertex || !endVertex)
+    {
+        return -1; 
+    }
+
+    startVertex->distance = 0;
+    int roomCount = vertices.size();
+
+    for(int i = 0; i < roomCount; i++)
+    {
+        Vertex *currentRoom = nullptr;
+        int bestDist = INT_MAX;
+        for(auto &entry : vertices)
+        {
+            Vertex *candidate = entry.second; 
+            if(!candidate->solved && candidate->distance < bestDist)
+            {
+                bestDist = candidate->distance;
+                currentRoom = candidate; 
+            }
+        }
+
+        if(!currentRoom || bestDist == INT_MAX)
+            break;
+
+        currentRoom->solved = true; 
+
+        if(currentRoom == endVertex)
+            break; 
+        
+        for(auto &edge : currentRoom->adjacent)
+        {
+            Vertex *neighborRoom = edge.v;
+            string &enemyName = edge.enemy_id; 
+
+            node *enemyNode = ht.searchCharacter(enemyName);
+            if(!enemyNode)
+                continue; 
+            
+            ItemInfo *topItem = enemyNode->pq.peek();
+            if(!topItem)
+                continue;
+            
+            int cost = topItem->damage; 
+            int newDist = currentRoom->distance + cost; 
+
+            if(newDist < neighborRoom->distance)
+            {
+                neighborRoom->distance = newDist; 
+            }
+        }
+    }
+    return endVertex->distance; 
 }

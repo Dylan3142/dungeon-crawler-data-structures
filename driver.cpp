@@ -50,25 +50,115 @@ int main(int argc, char* argv[])
         switch (ch)
         {
             case 1:{ // bulk build (should only build on first call)
-				// TODO
+				if(built)
+                {
+                    cout << "only call once" << endl;
+                    break; 
+                }
+                ht.buildBulk(fname);
+                built = true;
+                break;
             }
             case 2:{ // Insert new items from console
-				// TODO
+				string charName;
+                string itemName;
+                string Sdamage;
+                string comment;
+                int damage; 
+
+                cout << "Character Name: ";
+                getline(cin, charName);
+
+                cout << "Item Name: ";
+                getline(cin, itemName);
+
+                cout << "Damage: ";
+                getline(cin, Sdamage);
+                damage = stoi(Sdamage);
+
+                cout << "Comment: "; 
+                getline(cin, comment);
+
+                ItemInfo newItem;
+                newItem.characterName = charName;
+                newItem.itemName = itemName;
+                newItem.comment = comment;
+                newItem.damage = damage; 
+
+                ht.insertItem(newItem);
+                break;
             }
             case 3:{ // Peek 
-				//TODO
+                string charName; 
+				cout << "Character Name: ";
+                getline(cin, charName);
+
+                node* item = ht.searchCharacter(charName);
+                if(!item)
+                {
+                    cout << "no record found." << endl; 
+                    break;
+                }
+                else
+                {
+                    cout << "retrieved result" << endl;
+                }
+                
+                cout << "Character Name: " << charName << endl; 
+                cout << "Item: " << item->pq.peek()->itemName << endl;
+                cout << "Damage: " << item->pq.peek()->damage << endl;
+                cout << "Comment: " << item->pq.peek()->comment << endl;
+                break;
 			}
             case 4:{ // Pop
-				// TODO
+                string charName;
+				cout << "Character Name: ";
+                getline(cin, charName);
+                node* item = ht.searchCharacter(charName);
+
+                if(!item)
+                {
+                    cout << "no record found." << endl;
+                    break;
+                }
+                item->pq.pop();
+                
+                if(item->pq.isEmpty())
+                {
+                    cout << "PQ Emptied..." << endl;
+                }
+                break;
             }
             case 5:{ // Print all items for character
-				// TODO
+				string charName;
+                cout << "Character Name: ";
+                getline(cin, charName);
+
+                node* item = ht.searchCharacter(charName);
+
+                if(!item)
+                {
+                    cout << "no record found.";
+                    break;
+                }
+
+                if(item->pq.isEmpty())
+                {
+                    cout << "pq empty" << endl;
+                }
+                else
+                {
+                    item->pq.print();
+                }
+                break;
 			}
             case 6: { // Display collisions
-				// TODO
+				cout << "Number of Collision: " << ht.getNumCollision() << endl;
+                break;
 			}
             case 7: { // Print table
-				// TODO
+				ht.printTable();
+                break;
 			}
 			case 8:{ // Find easiest path through dungeon
 				cout << "Input dungeon(file name): " << endl;

@@ -26,6 +26,8 @@ class HashTable
     int numCollision;
 public:
     HashTable(int bsize);  // Constructor
+
+    ~HashTable(); // destruct
     
     void buildBulk(string fname);
     
@@ -41,7 +43,7 @@ public:
     
     void printTable();
 
-	void deleteEntry(string characterName);
+	void deleteEntry(string charName, string itemName);
     
     
 };
